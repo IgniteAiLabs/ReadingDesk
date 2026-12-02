@@ -150,7 +150,7 @@ const count = document.getElementById("count");
 const links = document.getElementById("links");
 const empty = document.getElementById("empty");
 const errorMessage = document.getElementById("error");
-const defaultCSV = "./data/articles.csv";
+const defaultCSV = "./data/MyBlogs_College.csv";
 let articles = [];
 let usingLocalCSV = false;
 
@@ -175,7 +175,7 @@ async function loadPublishedCSV() {
     if (!usingLocalCSV) showArticles(imported, "Published collection");
   } catch {
     if (!usingLocalCSV) {
-      name.textContent = "Could not load data/articles.csv. You can still choose a CSV from your device.";
+      name.textContent = "Could not load data/MyBlogs_College.csv. You can still choose a CSV from your device.";
     }
   }
 }
