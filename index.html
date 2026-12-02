@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LinkedIn Reading Desk</title>
+<style>
+:root{color-scheme:light;--paper:#f5f3ea;--ink:#19372e;--muted:#53655c;--line:#d6ddd1;--white:#fffef8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{width:min(920px,calc(100% - 40px));margin:clamp(36px,8vw,100px) auto}
+header{border-top:3px solid var(--ink);padding:24px 0 30px}
+.brand{display:flex;align-items:center;gap:16px}.brand img{width:64px;height:64px;object-fit:contain;border-radius:50%}.kicker{font-size:.77rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700}
+h1,h2{font-family:Georgia,serif;font-weight:400;margin:0}
+h1{font-size:clamp(2.8rem,8vw,5.8rem);line-height:1;letter-spacing:-.055em;margin:.24em 0}
+p{margin:0;color:var(--muted)}
+.import{display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--ink);color:var(--white);padding:26px 30px;border-radius:16px}
+.import h2{font-size:1.7rem}.import p{color:#d5e2d7;overflow-wrap:anywhere}.import div{min-width:0}
+button,input{font:inherit}button{border:0;border-radius:8px;padding:11px 18px;background:#e8edb8;color:#20382c;cursor:pointer;font-weight:700;white-space:nowrap}
+button:hover{background:#f5f7d3}
+details{margin:18px 0 33px;color:var(--muted)}summary{width:fit-content;cursor:pointer;font-size:.92rem;font-weight:650;color:var(--ink)}details p{margin-top:8px;max-width:68ch}
+.toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:14px}
+.toolbar h2{font-size:1.85rem}.toolbar p{font-size:.88rem}
+input[type=search]{padding:10px 13px;border:1px solid #a8b8ac;border-radius:8px;background:var(--white);color:var(--ink);width:min(100%,290px)}
+:focus-visible{outline:3px solid #7b7550;outline-offset:4px}
+ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+li{border-bottom:1px solid var(--line)}
+a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 12px;text-decoration:none;color:var(--ink)}
+a:hover{background:var(--white)}a strong{display:block;font:1.32rem/1.25 Georgia,serif}a small{display:block;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:4px}a .arrow{font-size:1.25rem}
+#error{margin-top:12px;color:#942f27}#empty{padding:16px 0}
+@media(max-width:540px){.import{padding:20px;align-items:flex-start;flex-direction:column;gap:15px}.toolbar input{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><img src="data:image/webp;base64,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" width="64" height="64" alt="IgniteAI Labs"><span class="kicker">LinkedIn article collection</span></div>
+<h1>Reading Desk</h1>
+<p>Browse the IgniteAI Labs collection or open your own list of LinkedIn articles.</p>
+</header>
+<section class="import" aria-labelledby="import-title">
+<div><h2 id="import-title">Article collection</h2><p id="file-name">Loading the published collection…</p></div>
+<button type="button" id="choose">Choose another CSV</button>
+<input type="file" id="file" accept=".csv,text/csv" hidden>
+</section>
+<p id="error" role="alert" hidden></p>
+<details>
+<summary>Read without distractions in Safari</summary>
+<p>Open this file in Safari. Open one article, then use the Page menu beside the address bar and choose <b>Show Reader</b> if available. To use it automatically, open <b>Website Settings</b> from the Page menu and select <b>Use Reader when available</b>. Safari decides which LinkedIn pages support Reader.</p>
+</details>
+<section id="collection" aria-labelledby="collection-title" hidden>
+<div class="toolbar"><div><h2 id="collection-title">Your reading list</h2><p id="count" role="status"></p></div>
+<input id="search" type="search" aria-label="Search titles and URLs" placeholder="Search titles or links"></div>
+<ul id="links"></ul>
+<p id="empty" hidden>No articles match your search.</p>
+</section>
+</main>
+<script>
+"use strict";
+
+function parseCSV(source, separator) {
+  const rows = [];
+  let row = [];
+  let field = "";
+  let quoted = false;
+  for (let i = 0; i < source.length; i++) {
+    const character = source[i];
+    if (quoted) {
+      if (character !== '"') field += character;
+      else if (source[i + 1] === '"') { field += '"'; i++; }
+      else quoted = false;
+    } else if (character === '"' && !field.trim()) {
+      field = "";
+      quoted = true;
+    } else if (character === separator) {
+      row.push(field.trim());
+      field = "";
+    } else if (character === "\n" || character === "\r") {
+      row.push(field.trim());
+      rows.push(row);
+      row = [];
+      field = "";
+      if (character === "\r" && source[i + 1] === "\n") i++;
+    } else {
+      field += character;
+    }
+  }
+  if (quoted) throw new Error("A quoted field in this CSV is unfinished.");
+  if (row.length || field) rows.push([...row, field.trim()]);
+  return rows.filter(cells => cells.some(Boolean));
+}
+
+function linkedInURL(value) {
+  if (!value) return null;
+  try {
+    const address = new URL(/^https?:\/\//i.test(value) ? value : "https://" + value);
+    if ((address.hostname === "linkedin.com" || address.hostname.endsWith(".linkedin.com"))
+        && !address.username && !address.password && !address.port && !/\s/.test(value)) {
+      address.protocol = "https:";
+      return address;
+    }
+  } catch {}
+  return null;
+}
+
+function readLinks(contents) {
+  const source = contents.replace(/^\uFEFF/, "");
+  const separatorHint = source.match(/^sep=([,;\t])(?:\r\n|\n|\r)/i);
+  const data = separatorHint ? source.slice(separatorHint[0].length) : source;
+  let rows = [];
+  let bestScore = -1;
+  let parseError;
+  for (const separator of separatorHint ? [separatorHint[1]] : [",", ";", "\t"]) {
+    try {
+      const candidate = parseCSV(data, separator);
+      const score = candidate.filter(row => row.some(linkedInURL)).length * 2
+        + Number(candidate[0]?.some(cell => /^(url|article url|link|linkedin url|post url)$/i.test(cell)) ?? false);
+      if (score > bestScore) { rows = candidate; bestScore = score; }
+    } catch (error) { parseError = error; }
+  }
+  if (bestScore < 0) throw parseError;
+  const titleColumn = (rows[0] || []).findIndex(cell => /^(title|article title|post title|name|article name)$/i.test(cell));
+  const articles = new Map();
+  for (const row of rows) {
+    for (const cell of row) {
+      const url = linkedInURL(cell);
+      if (!url) continue;
+      const heading = row[titleColumn];
+      const key = url.hostname.replace(/^www\./, "") + url.pathname.replace(/\/$/, "");
+      const identity = url.pathname === "/feed/update/" ? key + url.search : key;
+      if (articles.has(identity)) continue;
+      const slug = url.pathname.match(/^\/pulse\/([^/]+)/)?.[1];
+      let readable = slug || "";
+      try { readable = decodeURIComponent(readable); } catch {}
+      readable = readable.replace(/[-_]+/g, " ").replace(/^./, letter => letter.toUpperCase());
+      articles.set(identity, {
+        url: url.href,
+        title: (heading && !linkedInURL(heading) ? heading : readable) || "LinkedIn link " + (articles.size + 1)
+      });
+    }
+  }
+  return [...articles.values()];
+}
+
+const file = document.getElementById("file");
+const choose = document.getElementById("choose");
+const name = document.getElementById("file-name");
+const collection = document.getElementById("collection");
+const search = document.getElementById("search");
+const count = document.getElementById("count");
+const links = document.getElementById("links");
+const empty = document.getElementById("empty");
+const errorMessage = document.getElementById("error");
+const defaultCSV = "./data/articles.csv";
+let articles = [];
+let usingLocalCSV = false;
+
+function showArticles(imported, sourceName) {
+  articles = imported;
+  name.textContent = sourceName;
+  search.value = "";
+  collection.hidden = false;
+  render();
+}
+
+async function loadPublishedCSV() {
+  if (location.protocol === "file:") {
+    name.textContent = "Choose a local CSV, or open the published site to load its collection.";
+    return;
+  }
+  try {
+    const response = await fetch(defaultCSV, {cache: "no-store"});
+    if (!response.ok) throw new Error("CSV unavailable");
+    const imported = readLinks(await response.text());
+    if (!imported.length) throw new Error("CSV contains no LinkedIn links");
+    if (!usingLocalCSV) showArticles(imported, "Published collection");
+  } catch {
+    if (!usingLocalCSV) {
+      name.textContent = "Could not load data/articles.csv. You can still choose a CSV from your device.";
+    }
+  }
+}
+
+function render() {
+  const query = search.value.trim().toLowerCase();
+  const filtered = articles.filter(({title, url}) => (title + " " + url).toLowerCase().includes(query));
+  count.textContent = query ? filtered.length + " of " + articles.length + " links"
+    : articles.length + (articles.length === 1 ? " link" : " links");
+  empty.hidden = filtered.length > 0;
+  links.replaceChildren(...filtered.map(({title, url}) => {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    const label = document.createElement("span");
+    const heading = document.createElement("strong");
+    const address = document.createElement("small");
+    const arrow = document.createElement("span");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.setAttribute("aria-label", title + " (opens in a new tab)");
+    heading.textContent = title;
+    address.textContent = url;
+    address.title = url;
+    arrow.className = "arrow";
+    arrow.textContent = "↗";
+    arrow.setAttribute("aria-hidden", "true");
+    label.append(heading, address);
+    link.append(label, arrow);
+    item.append(link);
+    return item;
+  }));
+}
+
+choose.addEventListener("click", () => file.click());
+search.addEventListener("input", render);
+file.addEventListener("change", async () => {
+  const selected = file.files[0];
+  if (!selected) return;
+  file.value = "";
+  errorMessage.hidden = true;
+  choose.disabled = true;
+  try {
+    const imported = readLinks(await selected.text());
+    if (!imported.length) throw new Error("No LinkedIn URLs found. Export the sheet as CSV and check that it contains full LinkedIn links.");
+    usingLocalCSV = true;
+    showArticles(imported, selected.name);
+  } catch (error) {
+    errorMessage.textContent = "Could not import " + selected.name + ". " + error.message;
+    errorMessage.hidden = false;
+  } finally {
+    choose.disabled = false;
+  }
+});
+loadPublishedCSV();
+</script>
+</body>
+</html>
